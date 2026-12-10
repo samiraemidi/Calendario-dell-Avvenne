@@ -1,0 +1,73 @@
+/* VOICE: festoso ma raffinato, come un oggetto da regalare
+   IDEA: le ante spesse di un calendario dell'avvento di legno laccato, che ruotano su sé stesse
+   PICTURE: la griglia stessa, 24 blocchi con icone natalizie a rilievo
+   COLOUR and TYPE: palette allegata (champagne, oro, rosso, pino, vin brulé); Archivo per numeri e interfaccia, EB Garamond per le fiabe
+   LAYOUT: griglia a tutta pagina, 4 colonne, 3 sotto 900px, 2 sotto 560px; lettura in sovrimpressione */
+:root{color-scheme:light dark;--C:#EFE3C8;--G:#C9A04E;--R:#B5141B;--P:#2E4A30;--W:#5A1014;--bg:light-dark(#EFE3C8,#1E0A0C);--ink:light-dark(#3a0b0e,#EFE3C8);--soft:light-dark(#5A1014,#d9c9a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(10px,3vw,32px) clamp(28px,5vw,64px)}
+.intro{text-align:center;text-transform:uppercase;font-size:13px;letter-spacing:.02em;line-height:1.5;color:var(--soft);margin:0 auto clamp(18px,3vw,30px);max-width:640px}
+.intro b{display:block;font-weight:700;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{aspect-ratio:1;perspective:1600px;--d:9px;position:relative}
+.cell:hover{z-index:2}
+.turn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.25,.8,.25,1);transform:rotateY(0deg)}
+.cell.open .turn{transform:rotateY(180deg)}
+.cell:not(.open):not(.locked):hover .turn{transform:rotateY(-14deg) rotateX(5deg)}
+.cell.shake .turn{animation:shake .45s}
+@keyframes shake{20%{transform:rotateY(7deg)}45%{transform:rotateY(-6deg)}70%{transform:rotateY(3deg)}}
+.face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.front{transform:translateZ(var(--d));background:var(--t);border:0;padding:0;cursor:pointer;display:block;width:100%;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.18)}
+.front::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.22),transparent 55%),radial-gradient(90% 80% at 80% 100%,rgba(0,0,0,.18),transparent 60%)}
+.front:focus-visible,.read:focus-visible{outline:3px solid var(--G);outline-offset:3px}
+.num{position:absolute;top:9px;right:11px;font-weight:500;font-size:13px;color:var(--nc,#EFE3C8);z-index:1}
+.ico{position:absolute;inset:14%;width:72%;height:72%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2)) drop-shadow(0 10px 14px rgba(0,0,0,.18));transition:transform .4s}
+.cell:not(.locked):hover .ico{transform:scale(1.04) translateY(-2px)}
+.cell.locked .front{cursor:not-allowed}
+.cell.locked .ico{opacity:.92}
+.lock{position:absolute;left:10px;bottom:9px;font-size:12px;color:var(--nc,#EFE3C8);opacity:0;transition:opacity .25s;z-index:1}
+.cell.locked:hover .lock,.cell.locked.shake .lock{opacity:.9}
+.side{position:absolute;background:var(--s);backface-visibility:visible}
+.side.l{top:4px;bottom:4px;left:calc(var(--d)*-1);width:calc(var(--d)*2);transform:rotateY(-90deg)}
+.side.r{top:4px;bottom:4px;right:calc(var(--d)*-1);width:calc(var(--d)*2);transform:rotateY(90deg)}
+.side.t{left:4px;right:4px;top:calc(var(--d)*-1);height:calc(var(--d)*2);transform:rotateX(90deg)}
+.side.b{left:4px;right:4px;bottom:calc(var(--d)*-1);height:calc(var(--d)*2);transform:rotateX(-90deg)}
+.back{transform:rotateY(180deg) translateZ(var(--d));background:var(--W);color:var(--C);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,1.6vw,18px);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(201,160,78,.35),inset 0 0 0 6px var(--W),inset 0 0 0 7px rgba(201,160,78,.25)}
+.back .num{color:var(--G)}
+.back small{font-size:12px;color:var(--G);text-transform:uppercase;letter-spacing:.02em}
+.back h2{font:500 clamp(17px,2.1vw,25px)/1.12 "EB Garamond",Georgia,serif;margin:.3em 0 0;text-wrap:balance}
+.read{align-self:flex-start;background:var(--G);color:#3a0b0e;border:0;border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.read:hover{background:#dbb666}
+@media(max-width:560px){.back h2{font-size:17px}.read{padding:0 12px;font-size:13px;min-height:36px}.cell{--d:6px}}
+.foot{margin-top:clamp(20px,3vw,32px);text-align:center;font-size:13px;color:var(--soft)}
+
+.ov{position:fixed;inset:0;z-index:50;display:none;background:rgba(30,6,8,.72);backdrop-filter:blur(3px);padding:clamp(0px,3vw,40px)}
+.ov.on{display:flex;justify-content:center;align-items:flex-start;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;background:light-dark(#fbf5e8,#2a1012);color:light-dark(#2b0a0c,#EFE3C8);width:min(760px,100%);max-height:100%;overflow:auto;border-radius:clamp(0px,1vw,10px);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){.ov{padding:0}.sheet{height:100%;border-radius:0}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.sh{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 22px;background:var(--W);color:var(--C);z-index:1}
+.sh span{flex:1;font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--G)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--C);cursor:pointer;font-size:22px;line-height:1;display:grid;place-items:center}
+.ib:hover{background:rgba(239,227,200,.12)}.ib:focus-visible{outline:2px solid var(--G)}
+.ib[disabled]{opacity:.3;cursor:default;background:none}
+.story{padding:clamp(24px,5vw,56px) clamp(20px,6vw,64px) clamp(40px,6vw,72px);font:400 19px/1.62 "EB Garamond",Georgia,serif}
+.story .k{font:500 13px Archivo,sans-serif;color:var(--R);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.story h1{font:500 clamp(32px,5vw,48px)/1.05 "EB Garamond",Georgia,serif;margin:.25em 0 .9em;text-wrap:balance;color:light-dark(#5A1014,#EFE3C8)}
+.story p{margin:0 0 1em;max-width:66ch}
+.story p.v{white-space:pre-line;font-style:italic;padding-left:1.4em;border-left:2px solid var(--G);color:light-dark(#5A1014,#e8d6ad)}
+.story h1+p::first-letter{float:left;font-size:3.4em;line-height:.82;padding:.06em .1em 0 0;color:var(--R)}
+.story .fin{text-align:center;color:var(--G);font-size:22px;margin-top:1.4em}
+.intro .firma{margin-top:.6em}
+
+.mlem{position:fixed;z-index:9999;pointer-events:none;left:0;top:0;width:230px;height:120px;margin:-130px 0 0 -115px;will-change:transform,opacity,filter;overflow:visible}
+.mlem text{font:700 80px 'Fredoka',Archivo,sans-serif;letter-spacing:6px;fill:#fff;stroke:#fff;stroke-width:3;stroke-linejoin:round;paint-order:stroke}
