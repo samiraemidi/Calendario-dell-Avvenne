@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario dell'avvento dei Grimm</title>
+<meta name="claude:search" content="Un calendario dell'avvento a tutta pagina con 24 caselle tridimensionali che si girano con un clic. Ogni casella ha un'icona natalizia colorata e sul retro il titolo di una fiaba dei fratelli Grimm, con un pulsante che apre la storia completa in sovrimpressione. Palette champagne, oro antico, rosso natalizio, verde pino e vin brulé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Fredoka:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="immagini/favicon.svg">
+</head>
+<body>
+<main class="wrap">
+  <p class="intro"><b>Calendario dell'avvenne 2026.</b>Ogni giorno, solo per Edoardo, dal 1° al 24 dicembre, si apre una nuova casella con una fiaba dei fratelli Grimm.<b class="firma">Buon Natale!!! Da Mira &lt;3</b></p>
+  <div class="grid" id="grid" aria-label="Caselle del calendario"></div>
+  <p class="foot">Testi tradotti integralmente dall'originale tedesco dei Kinder- und Hausmärchen dei fratelli Grimm.</p>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="sheet" id="sheet">
+    <div class="sh"><span id="sk"></span><button class="ib" id="pv" aria-label="Fiaba precedente">‹</button><button class="ib" id="nx" aria-label="Fiaba successiva">›</button><button class="ib" id="cl" aria-label="Chiudi">×</button></div>
+    <article class="story" id="story"></article>
+  </div>
+</div>
+
+<script src="data/fiabe.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
